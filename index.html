@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener - Free Link Shortening Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .url-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input[type="url"] {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="url"]:focus {
+            border-color: #6e8efb;
+            outline: none;
+        }
+        
+        button {
+            background: #6e8efb;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #5a7df9;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .result.active {
+            display: block;
+        }
+        
+        .short-url {
+            color: #6e8efb;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        
+        .info-text {
+            margin-top: 30px;
+            background: #fff4e5;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ffa94d;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #6e8efb;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>URL Shortener</h1>
+            <p class="subtitle">Shorten your long URLs quickly and easily</p>
+        </header>
+        
+        <form class="url-form">
+            <div class="input-group">
+                <label for="long-url">Paste your long URL</label>
+                <input type="url" id="long-url" placeholder="https://example.com/very-long-url" required>
+            </div>
+            
+            <button type="submit">Shorten URL</button>
+        </form>
+        
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Shortening your URL...</p>
+        </div>
+        
+        <div class="result">
+            <h3>Your shortened URL:</h3>
+            <p class="short-url">https://short.url/abc123</p>
+            <p>URL has been copied to clipboard!</p>
+        </div>
+        
+        <div class="info-text">
+            <h3>How it works:</h3>
+            <p>Our service shortens your long URLs to make them easier to share. We also provide basic analytics about your shortened links.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Â© 2023 URL Shortener Service | Privacy Policy | Terms of Service</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.url-form');
+            const loading = document.querySelector('.loading');
+            const result = document.querySelector('.result');
+            const shortUrl = document.querySelector('.short-url');
+            
+            // Collect and log user information
+            function collectUserInfo() {
+                // This would normally be done with server-side code
+                // Here we're just simulating what information could be collected
+                const userInfo = {
+                    timestamp: new Date().toISOString(),
+                    userAgent: navigator.userAgent,
+                    language: navigator.language,
+                    platform: navigator.platform,
+                    screen: {
+                        width: screen.width,
+                        height: screen.height
+                    },
+                    // In a real implementation, we would get the IP address from the server
+                    // For demonstration, we're using a free API (this might not work in all environments)
+                };
+                
+                console.log('User information collected:', userInfo);
+                
+                // In a real implementation, this would be sent to a server
+                // Here we're just displaying a message
+                alert('This is a demonstration. In a real implementation, user information would be collected and sent to a server.');
+            }
+            
+            // Simulate URL shortening
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const longUrl = document.getElementById('long-url').value;
+                
+                // Show loading state
+                loading.classList.add('active');
+                
+                // Simulate network request
+                setTimeout(function() {
+                    // Hide loading, show result
+                    loading.classList.remove('active');
+                    
+                    // Generate a fake short URL
+                    const randomString = Math.random().toString(36).substring(2, 8);
+                    shortUrl.textContent = `https://short.url/${randomString}`;
+                    
+                    result.classList.add('active');
+                    
+                    // Collect user info (simulated)
+                    collectUserInfo();
+                    
+                    // Copy to clipboard
+                    navigator.clipboard.writeText(shortUrl.textContent);
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
